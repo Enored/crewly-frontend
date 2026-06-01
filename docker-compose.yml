@@ -1,0 +1,13 @@
+services:
+  frontend:
+    build: .
+    container_name: ${CONTAINER_NAME:-crewly-client-v1}
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+      - VITE_APP_NAME=${VITE_APP_NAME}
+      - VITE_APP_VERSION=${VITE_APP_VERSION}
+    extra_hosts:
+      - "host.docker.internal:host-gateway" 
+    restart: unless-stopped 
